@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro Jardín Mágico</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+    <header class="ui-header">
+        <div class="stat-box">
+            <span class="stat-label">Día</span>
+            <span id="txt-dia" class="stat-value">1</span><span class="stat-total">/100</span>
+        </div>
+        <div class="stat-box">
+            <span class="stat-label">Puntos</span>
+            <span id="txt-puntos" class="stat-value">0</span>
+        </div>
+        <div class="stat-box">
+            <span class="stat-label">Racha</span>
+            <span id="txt-racha" class="stat-value">🔥 0</span>
+        </div>
+    </header>
+
+    <main id="jardin">
+        <div class="capa-clima" id="clima"></div>
+        
+        <div id="contenedor-girasol">
+            <div id="burbuja-dialogo" class="oculto"></div>
+            <div id="girasol">🌱</div>
+        </div>
+
+        <div id="particulas"></div>
+    </main>
+
+    <footer class="ui-footer">
+        <div id="pantalla-inicio-dia">
+            <h3>¡Buen día! El girasol te espera ✨</h3>
+            <button id="btn-comenzar" class="btn-principal">Entrar al Jardín</button>
+        </div>
+
+        <div id="pantalla-juegos" class="oculto">
+            <h3>Desafíos del día</h3>
+            <div id="lista-desafios" class="grid-desafios">
+                </div>
+        </div>
+
+        <div id="pantalla-final" class="oculto">
+            <h2>Después de todo este tiempo juntos...</h2>
+            <p>¿Querés ser mi novia? ❤️</p>
+            <div class="botones-propuesta">
+                <button id="btn-si" class="btn-propuesta btn-si">¡Sí, acepto!</button>
+                <button id="btn-no" class="btn-propuesta btn-no">No</button>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+    <div id="modal-minijuego" class="oculto">
+        <div class="cabecera-juego">
+            <h2 id="titulo-juego">Título</h2>
+            <div class="barra-fondo">
+                <div id="barra-progreso" class="barra-llena"></div>
+            </div>
+        </div>
+        
+        <div id="zona-juego">
+            </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,262 @@
+:root {
+    /* Colores base estilo pastel / Studio Ghibli */
+    --cielo-dia: #d4f0f0;
+    --cielo-noche: #1a237e;
+    --pasto-base: #a8e6cf;
+    --pasto-florecido: #81c784;
+    --text-color: #4a4a4a;
+    
+    /* Variables dinámicas que controlaremos con JS */
+    --brillo-jardin: 100%;
+    --escala-girasol: 1;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text-color);
+    background-color: var(--cielo-dia);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: background-color 1s ease;
+}
+
+/* Encabezado con estadísticas flotantes */
+.ui-header {
+    display: flex;
+    justify-content: space-around;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(5px);
+    border-bottom: 2px solid rgba(255, 255, 255, 0.4);
+    z-index: 10;
+}
+
+.stat-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #757575;
+}
+
+.stat-value {
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+/* Contenedor del Jardín */
+#jardin {
+    flex-grow: 1;
+    position: relative;
+    background: linear-gradient(to bottom, transparent 60%, var(--pasto-base) 90%);
+    filter: brightness(var(--brillo-jardin));
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding-bottom: 40px;
+    transition: filter 0.5s ease;
+}
+
+#contenedor-girasol {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 5;
+}
+
+#girasol {
+    font-size: calc(3rem * var(--escala-girasol));
+    cursor: pointer;
+    transition: transform 0.2s ease, font-size 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#girasol:active {
+    transform: scale(1.2);
+}
+
+/* Burbuja de diálogo del girasol */
+#burbuja-dialogo {
+    position: absolute;
+    top: -60px;
+    background: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    white-space: nowrap;
+    transition: opacity 0.3s ease;
+    color: var(--text-color);
+}
+
+/* Panel Inferior */
+.ui-footer {
+    min-height: 25vh;
+    background: white;
+    border-top-left-radius: 25px;
+    border-top-right-radius: 25px;
+    padding: 20px;
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.05);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: var(--text-color);
+}
+
+.grid-desafios {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 15px;
+}
+
+/* Botones */
+.btn-principal, .btn-propuesta {
+    background: #88d8b0;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 15px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-principal:hover { background: #77c7a0; }
+
+.botones-propuesta {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 15px;
+}
+.btn-si { background-color: #4caf50; }
+.btn-no { background-color: #e57373; }
+
+/* Clases de utilidad */
+.oculto { display: none !important; }
+
+/* ====== MODAL MINIJUEGOS ====== */
+#modal-minijuego {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(8px); /* Efecto vidrio borroso */
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 10vh;
+}
+
+.cabecera-juego {
+    text-align: center;
+    width: 80%;
+    color: var(--text-color);
+}
+
+.barra-fondo {
+    width: 100%; height: 20px;
+    background: #e0e0e0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 10px;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.barra-llena {
+    width: 0%; height: 100%;
+    background: #4fc3f7; /* Color agua */
+    transition: width 0.1s linear, background-color 0.5s;
+}
+
+#zona-juego {
+    position: relative;
+    flex-grow: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Animaciones de "Regar la flor" */
+.regadera-interactiva {
+    font-size: 5rem;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.2s;
+    z-index: 10;
+}
+
+.regadera-interactiva:active {
+    transform: rotate(-30deg); /* Se inclina al presionar */
+}
+
+.flor-sedienta {
+    font-size: 4rem;
+    margin-top: 80px;
+    transition: transform 0.2s;
+}
+
+.gota {
+    position: absolute;
+    font-size: 1.5rem;
+    color: #4fc3f7;
+    pointer-events: none;
+    animation: caer-gota 0.6s linear forwards;
+}
+
+@keyframes caer-gota {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(120px); opacity: 0; }
+}
+
+/* Información del minijuego (Tiempo y Aciertos) */
+.hud-juego {
+    display: flex;
+    justify-content: space-between;
+    width: 80%;
+    margin-top: 10px;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+#tiempo-restante { color: #f44336; }
+#aciertos-juego { color: #4caf50; }
+
+/* Globito de diálogo temporal */
+.burbuja-temporal {
+    position: absolute;
+    top: 50px;
+    background: white;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    color: var(--text-color);
+    animation: aparecer-desaparecer 1s forwards;
+    pointer-events: none;
+}
+
+@keyframes aparecer-desaparecer {
+    0% { opacity: 0; transform: translateY(10px); }
+    20% { opacity: 1; transform: translateY(0); }
+    80% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-10px); }
+}
